@@ -1,51 +1,404 @@
 /* =====================================================================
    The Byte Café – Team stylesheet
    Team members (Driver / Navigator):
-     1. ______________________   2. ______________________
+     1. _____Stanley Brandon_________________   2. _____Maxwel Emmanuel_________________
    Write your CSS in the sections below. Keep the comments!
    Add a short comment above every rule explaining WHY you wrote it.
    ===================================================================== */
 
 /* ---------- PART 4: Custom properties (colours, radius) ---------- */
+/* Define reusable colour and design variables. */
 :root {
-  /* e.g. --brown: #6b3e26; */
+  --brown: #6b3e26;
+  --cream: rgb(253 246 236);
+  --gold: hsl(42 86% 63%);
+  --brown-dark: #3f2418;
+  --text: #333333;
+  --radius: 10px;
 }
 
 /* ---------- PART 5: Box model reset ---------- */
-
+/* Make element widths include padding and borders for easier layout calculations. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 /* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+/* Set the overall page typography and colours. */
+body {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: var(--cream);
+  color: var(--text);
+  margin: 0;
+}
 
+/* Use serif fonts and brown colour to give headings a consistent café style. */
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  color: var(--brown);
+}
 
+/* Center second-level headings and make them larger. */
+h2 {
+  font-size: 2rem;
+  text-align: center;
+}
+
+/* Add a decorative gold line below each h2 heading. */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--gold);
+  margin: 10px auto;
+}
+
+/* Keep images within their containers without distorting their proportions. */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Set the colour of links that have not been visited. */
+a:link {
+  color: var(--brown);
+}
+
+/* Give visited links a darker brown colour. */
+a:visited {
+  color: var(--brown-dark);
+}
+
+/* Change link colour when the user hovers over it. */
+a:hover {
+  color: var(--gold);
+}
+
+/* Make keyboard-focused links visible for accessibility. */
+a:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+}
+
+/* Change link colour while it is being clicked. */
+a:active {
+  color: red;
+}
 /* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+/* Arrange the café logo and navigation horizontally and space them apart. */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--brown);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
 
-
+/* Keep the café logo image and text aligned horizontally. */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
 /* ---------- PART 6 & 7: Navigation list ---------- */
+/* Remove bullets and default spacing from the navigation list. */
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
 
+/* Remove underlines and make navigation links white and bold. */
+.nav-list a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
 
+/* Keep navigation links white whether visited or not. */
+.nav-list a:link,
+.nav-list a:visited {
+  color: white;
+}
+
+/* Highlight navigation links when users hover over them. */
+.nav-list a:hover {
+  color: var(--gold);
+}
 /* ---------- Hero & buttons ---------- */
+/* Centres the hero content and creates a welcoming background */
+.hero {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, var(--brown), var(--brown-dark));
+  color: white;
+}
 
+/* Makes the hero heading stand out against the dark background */
+.hero h1 {
+  color: white;
+  font-size: 2.5rem;
+}
+
+/* Giving the tagline a comfortable width */
+.tagline {
+  max-width: 650px;
+  margin: 1rem auto 2rem;
+}
+
+/* Giving buttons a consistent appearance */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Styles the primary button in gold */
+.btn-primary {
+  background-color: var(--gold);
+  color: var(--brown-dark);
+}
+
+/* Changes the primary button on hover */
+.btn-primary:hover {
+  background-color: white;
+  color: var(--brown-dark);
+}
 
 /* ---------- Main sections ---------- */
-
+/* Center the main sections and control their maximum width and spacing. */
+main > section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
 
 /* ---------- PART 8: Cards (grid) ---------- */
-
+/* Arrange the café special cards in three equal columns with spacing. */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
 
 /* ---------- PART 5 & 9: Card box model + badge ---------- */
+/* Give each café card a clean background, spacing, border and rounded corners. */
+.card {
+  background-color: white;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
 
+.card .price {
+  font-weight: bold;
+  color: var(--brown-dark);
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* Position the NEW badge at the top-right corner of its card. */
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--gold);
+  color: var(--brown-dark);
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
 
 /* ---------- PART 6: Menu table ---------- */
+/* Make the menu table occupy the available width and combine cell borders. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
 
+/* Add spacing and borders to every table cell. */
+th,
+td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+/* Give table headings a brown background with white text. */
+thead {
+  background-color: var(--brown);
+  color: white;
+}
+
+/* Add alternating backgrounds to table body rows for readability. */
+tbody tr:nth-child(even) {
+  background-color: #f2e8dc;
+}
+
+/* Highlight a menu row when the user moves the mouse over it. */
+tbody tr:hover {
+  background-color: #f5dfb8;
+}
+
+/* Make the first column stand out by using bold text. */
+tbody td:first-child {
+  font-weight: bold;
+}
+
+/* Align prices in the last column to the right. */
+tbody td:last-child {
+  text-align: right;
+}
+
+/* Place the table caption below the table and give it an italic style. */
+caption {
+  caption-side: bottom;
+  font-style: italic;
+  padding: 10px;
+}
 
 /* ---------- PART 6: Lists ---------- */
+/* Display event list items using uppercase Roman numerals. */
+.event-list {
+  list-style-type: upper-roman;
+}
 
+/* Make event list markers brown and bold. */
+.event-list li::marker {
+  color: var(--brown);
+  font-weight: bold;
+}
+
+/* Display feature list items with square bullets inside the list area. */
+.feature-list {
+  list-style-type: square;
+  list-style-position: inside;
+}
+
+/* Separate consecutive feature items using a dashed border. */
+.feature-list li + li {
+  border-top: 1px dashed #ccc;
+  padding-top: 8px;
+}
 
 /* ---------- PART 8: Booking form (grid) ---------- */
+/* Arrange booking form labels and fields into two organized columns. */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: var(--radius);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
 
+/* Make form fields occupy the full width of their grid column. */
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.booking-form input[type="email"] {
+  background-color: #fff8e8;
+}
+
+/* Align the booking button with the form input column. */
+.booking-form button {
+  grid-column: 2;
+}
 
 /* ---------- Footer ---------- */
+/* Create a dark footer with centered white text */
+.site-footer {
+  background-color: var(--brown-dark);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+}
 
+/* Removing unnecessary paragraph spacing in the footer */
+.site-footer p {
+  margin: 0.4rem;
+}
 
 /* ---------- PART 10: Responsive design ---------- */
-/* @media (max-width: 640px) { ... } */
+
+/* Apply these layout changes on screens that are 640px wide or smaller. */
+@media (max-width: 640px) {
+  /* Stack the header contents vertically on smaller screens. */
+  .site-header {
+    flex-direction: column;
+    gap: 15px;
+    padding: 1rem;
+    position: static;
+  }
+
+  /* Allow navigation links to wrap and remain centered on small screens. */
+  .nav-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  /* Reduce the hero section spacing on smaller screens. */
+  .hero {
+    padding: 2rem 1rem;
+  }
+
+  /* Display café cards in one column on small screens. */
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* Change the booking form to a single-column layout. */
+  .booking-form {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  /* Keep the booking button in the single form column. */
+  .booking-form button {
+    grid-column: 1;
+  }
+
+  /* Hide the Description column to prevent the menu table from becoming too wide. */
+  .menu-table th:nth-child(2),
+  .menu-table td:nth-child(2) {
+    display: none;
+  }
+
+  /* Reduce section padding to create more space on narrow screens. */
+  main > section {
+    padding: 1rem;
+  }
+}
